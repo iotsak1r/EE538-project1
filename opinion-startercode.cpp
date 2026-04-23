@@ -26,11 +26,12 @@ std::vector<std::vector<int>> edge_list;
 
 void build_adj_matrix()
 {
-    adj=vector<vector<int>>(total_nodes,vector<int>(total_nodes,0));
+    adj.clear();
+    adj.resize(total_nodes);
     for(int i=0;i<(int)edge_list.size();i++) {
         int sN=edge_list[i][0];
         int tN=edge_list[i][1];
-        adj[sN][tN]=1;
+        adj[tN].push_back(sN);
     }
 }
 
@@ -55,14 +56,13 @@ int get_majority_friend_opinions(int node)
 {
     int num0=0;
     int num1=0;
-    for(int i=0;i<total_nodes;i++) {
-        if(adj[i][node]==1) {
-            if(opinions[i]==0) {
-                num0++;
-            }
-            else {
-                num1++;
-            }
+    for(int i=0;i<(int)adj[node].size();i++) {
+        int fN = adj[node][i];
+        if(opinions[fN] == 0) {
+            num0++;
+        }
+        else {
+            num1++;
         }
     }
 
